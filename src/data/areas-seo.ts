@@ -10,6 +10,12 @@ export type SeccionSeo = {
   parrafos: string[];
   /** Lista con título y explicación (servicios, pasos, casos). */
   lista?: { t: string; d: string }[];
+  /** La lista anterior, numerada (pasos en orden). */
+  numerada?: boolean;
+  /** Viñetas sencillas, sin título (se pintan después de la lista). */
+  puntos?: string[];
+  /** Párrafos que van después de la lista o las viñetas. */
+  cierre?: string[];
 };
 
 export type AreaSeo = {
@@ -21,6 +27,10 @@ export type AreaSeo = {
   secciones: SeccionSeo[];
   faqs: { q: string; a: string }[];
   relacionadas: string[]; // slugs de otras áreas
+  /** Opcional: sustituye el título y el texto de la caja de despachos (si no, el genérico). */
+  despachos?: { titulo: string; texto: string };
+  /** Opcional: sustituye el título y el texto del bloque de contacto final (si no, el genérico). */
+  llamada?: { h2: string; texto: string };
   validado: boolean;
 };
 
@@ -163,67 +173,107 @@ export const AREAS_SEO: Record<string, AreaSeo> = {
   },
 
   // ───────────────────────────────────────────────────────────── JURÍDICO
+  // Texto aprobado por Serveco (Word «Textos del área jurídica», apartados 0 a 10, dic. 2026).
+  // Va de USTED por decisión de Serveco, aunque el resto de la web en español vaya de tú: no pasarlo a tú.
+  // Cualquier cambio de redacción, con el visto bueno del área jurídica.
   juridico: {
-    title: 'Asesoría jurídica para empresas en Murcia | Mercantil',
+    title: 'Abogados de empresa en Murcia | Asesoría jurídica | Serveco',
     metaDescription:
-      'Asesoría jurídica para empresas en Murcia: derecho mercantil y societario, contratos, reclamación de deudas y procedimientos judiciales. Serveco, desde 1977.',
-    h1: 'Asesoría jurídica para empresas en Murcia',
+      'Abogados de empresa en Murcia: societario, contratos, fusiones y adquisiciones, juicios civiles y mercantiles, coordinados con su asesor fiscal. Pida cita.',
+    h1: 'Abogados y asesoría jurídica para empresas en Murcia',
     lead:
-      'Abogados para el día a día de tu empresa: contratos, sociedades, reclamaciones y, cuando hace falta, defensa en los tribunales. Con la ventaja de trabajar junto a su asesoría fiscal y laboral.',
+      'Asesoramos a empresas, autónomos y familias empresarias en derecho mercantil y civil: le ayudamos a evitar conflictos y, si llegan, le defendemos. Todo, coordinado con su asesoría fiscal y laboral.',
+    // Fija también el H2 de las preguntas frecuentes («Preguntas frecuentes sobre …»): no cambiar sin revisarlo.
     busquedaPrincipal: 'asesoría jurídica para empresas en Murcia',
     secciones: [
       {
-        h2: 'Asesoría jurídica para prevenir, no solo para litigar',
+        h2: 'Prevenir un conflicto cuesta menos que resolverlo',
         parrafos: [
-          'La mayoría de los problemas legales de una empresa se pueden evitar con un buen contrato o una buena decisión a tiempo: unos estatutos que prevean qué pasa si un socio quiere salir, un contrato con proveedores que aclare quién responde de qué, o una reclamación bien planteada antes de que la deuda sea incobrable.',
-          'Nuestra área jurídica trabaja precisamente ahí, en la prevención, sin dejar de lado la defensa cuando el conflicto ya existe.',
+          'Un caso habitual: dos socios crean una sociedad limitada al 50 %, con estatutos de modelo y sin pacto de socios. Diez años después, uno quiere jubilarse y pide por sus participaciones lo que vale el negocio; el otro solo ofrece su valor contable.',
+          'Como nada está previsto, la junta se bloquea, las cuentas dejan de aprobarse y el desacuerdo acaba en una demanda de disolución: años de pleito para liquidar una empresa rentable. Un pacto firmado al principio habría fijado cómo valorar las participaciones, quién tiene preferencia para comprarlas y cómo desbloquear la junta.',
+          'Nuestra área jurídica trabaja en esa prevención, con contratos, estatutos y pactos pensados para su empresa. Y cuando el conflicto ya existe, le defendemos.',
         ],
       },
       {
-        h2: 'Servicios jurídicos para empresas y empresarios',
-        parrafos: ['Cubrimos las necesidades jurídicas más habituales de empresas y empresarios:'],
+        h2: 'Servicios jurídicos para empresas en Murcia',
+        parrafos: [
+          'Acompañamos a la empresa en todas sus etapas: desde su constitución y su actividad diaria hasta el relevo generacional o, si llega el caso, una situación de insolvencia.',
+        ],
         lista: [
-          { t: 'Mercantil y societario', d: 'Constitución de sociedades, estatutos, juntas, cambios de administradores, pactos entre socios.' },
-          { t: 'Contratos', d: 'Redacción y revisión de contratos con clientes, proveedores, distribuidores y socios.' },
-          { t: 'Reclamación de deudas', d: 'Reclamaciones extrajudiciales y, si no prosperan, procedimientos judiciales para cobrar.' },
-          { t: 'Empresa familiar', d: 'Protocolo familiar, pactos de socios y organización del relevo generacional.' },
-          { t: 'Procedimientos judiciales', d: 'Defensa de la empresa en procedimientos civiles y mercantiles.' },
-          { t: 'Civil', d: 'Herencias, compraventas, arrendamientos y otros asuntos de empresarios y particulares.' },
+          { t: 'Mercantil y societario', d: 'Constituimos sociedades y redactamos estatutos y pactos de socios a medida. Le acompañamos en juntas, cambios de administradores, ampliaciones de capital, entrada y salida de socios, fusiones y compraventa de empresas. También asesoramos a los administradores sobre sus deberes y les defendemos si se les reclama responsabilidad personal.' },
+          { t: 'Contratos', d: 'Redactamos, revisamos y negociamos los contratos de su actividad: con clientes, proveedores, agentes y distribuidores, de confidencialidad y condiciones generales de contratación. También los arrendamientos de locales, naves y oficinas, desde la firma hasta la renovación, la actualización de la renta o la resolución del contrato.' },
+          { t: 'Reclamación de deudas e insolvencias', d: 'Reclamamos facturas impagadas, primero con un requerimiento y una negociación con el deudor y, si es necesario, por la vía judicial. Cuando el problema es la insolvencia, propia o de un cliente, le asesoramos en el concurso de acreedores, en los planes de reestructuración y en la segunda oportunidad para autónomos y particulares.' },
+          { t: 'Empresa familiar', d: 'Redactamos el protocolo familiar y los pactos entre los miembros de la familia: quién puede trabajar en la empresa, cómo se toman las decisiones y qué ocurre con las participaciones. Organizamos el relevo generacional junto con el área fiscal, para tener en cuenta su coste desde el principio.' },
+          { t: 'Procedimientos judiciales', d: 'Cuando no hay acuerdo posible, le representamos y defendemos en procedimientos civiles y mercantiles: reclamaciones de cantidad, incumplimientos de contrato, conflictos entre socios, impugnación de acuerdos sociales y desahucios de locales y naves.' },
+          { t: 'Civil', d: 'Testamentos, herencias y particiones, incluidas las que tienen empresas, fincas o inmuebles. Compraventas de inmuebles y de cualquier otro bien, arrendamientos y demás asuntos civiles de empresarios y particulares, también de no residentes con bienes en España.' },
         ],
       },
       {
         h2: 'Cuándo conviene consultar con un abogado',
-        parrafos: [
-          'Antes de firmar un contrato importante; al crear una sociedad con otros socios; cuando un cliente deja de pagar; si un socio quiere salir de la empresa o hay desacuerdos en la junta; y cuando llega una demanda o una reclamación. Cuanto antes se consulta, más opciones hay y más barata suele ser la solución.',
+        parrafos: ['Hay momentos en los que una consulta a tiempo cambia el resultado. Le recomendamos hablar con nosotros:'],
+        puntos: [
+          'Antes de firmar un contrato, sobre todo si las condiciones las ha redactado la otra parte.',
+          'Al crear una sociedad con otros socios, o cuando alguno quiere entrar o salir.',
+          'Cuando hay desacuerdos entre socios o la junta no consigue tomar decisiones.',
+          'Si un cliente deja de pagar: cuanto antes se reclama, más opciones hay de cobrar.',
+          'Si la empresa tiene pérdidas importantes o empieza a retrasarse en sus pagos, porque la ley fija plazos al administrador para actuar.',
+          'Cuando recibe una demanda, un burofax o un requerimiento: los plazos para responder suelen ser cortos.',
+          'Al preparar el relevo en la empresa o una herencia con negocio, fincas o inmuebles.',
         ],
+        cierre: ['Cuanto antes se consulta, existe un mayor rango de opciones para alcanzar la solución.'],
       },
       {
         h2: 'Nuestra forma de trabajar',
-        parrafos: [],
+        parrafos: ['Cuatro pasos para que sepa en todo momento en qué punto está su asunto:'],
+        numerada: true,
         lista: [
-          { t: 'Análisis del caso', d: 'Revisamos la documentación y te explicamos, con claridad, tus opciones y riesgos.' },
-          { t: 'Propuesta', d: 'Te indicamos cómo actuar y el alcance del trabajo antes de empezar.' },
-          { t: 'Negociación primero', d: 'Siempre que es posible buscamos un acuerdo antes de ir a los tribunales.' },
-          { t: 'Defensa', d: 'Si el conflicto no se resuelve, le representamos en el procedimiento.' },
+          { t: 'Análisis del caso', d: 'Revisamos la documentación y le explicamos con claridad sus opciones, los riesgos y los plazos que corren.' },
+          { t: 'Propuesta', d: 'Antes de empezar, le indicamos cómo actuaríamos, el alcance del trabajo y su presupuesto, suplidos incluidos.' },
+          { t: 'Negociación primero', d: 'Intentamos un acuerdo antes de ir a juicio, un paso que la LO 1/2025 exige desde abril de 2025 en la mayoría de asuntos civiles y mercantiles.' },
+          { t: 'Defensa', d: 'Si no hay acuerdo, le representamos y defendemos en el procedimiento, y le informamos de cada paso.' },
         ],
       },
       {
         h2: 'Abogados que trabajan con su asesor fiscal y laboral',
         parrafos: [
-          'Casi ningún problema legal de empresa es solo legal. La salida de un socio tiene efectos fiscales; un despido tiene una parte laboral y otra judicial; una reclamación de deuda afecta a tu contabilidad. En Serveco los abogados trabajan con los economistas y los laboralistas sobre el mismo expediente.',
-          `Desde 1977, con despachos en ${DESPACHOS}.`,
+          'Casi ningún problema legal de una empresa es solo legal. La salida de un socio tiene efectos fiscales; un despido tiene una parte laboral y otra judicial; una reclamación de deuda afecta a su contabilidad, y una herencia con empresa exige planificar los impuestos.',
+          'En Serveco, los abogados trabajan con los economistas y los laboralistas sobre el mismo expediente. Usted cuenta su asunto una sola vez y recibe una respuesta que tiene en cuenta todas sus consecuencias.',
+          'Desde 1977, con despachos en Murcia, Yecla, Jumilla, Lorca, Balsicas, Benidorm y Madrid.',
+        ],
+      },
+      {
+        // Equipo del área: nombres y titulaciones como en /es/la-firma/equipo (Supabase). Si cambia el equipo en el panel, actualizar aquí.
+        h2: 'Quién le atiende',
+        parrafos: ['El área jurídica la forman abogados y juristas que trabajan desde nuestros despachos y en coordinación con el resto de la firma.'],
+        lista: [
+          { t: 'Francisco Liaño López', d: 'Abogado y licenciado en Ciencias Económicas y Empresariales. Especialidades: mercantil y civil.' },
+          { t: 'Salvador Manzano Valverde', d: 'Abogado. Especialidades: civil, extranjería e inmobiliario.' },
+          { t: 'Manuel López Nicolás', d: 'Abogado. Especialidades: laboral y civil.' },
+          { t: 'Rafael Latorre Coy', d: 'Economista y graduado en Derecho. Especialidades: mercantil y civil.' },
+          { t: 'Carmen María Martínez Escobar', d: 'Graduada en Derecho (bilingüe). Especialidades: civil, extranjería e inmobiliario.' },
         ],
       },
     ],
     faqs: [
-      { q: '¿Qué debe incluir un pacto de socios?', a: 'Normalmente regula cómo se toman las decisiones importantes, qué pasa si un socio quiere vender o salir, cómo se valoran sus participaciones y cómo se resuelven los bloqueos. Cada empresa necesita el suyo; no conviene usar un modelo genérico.' },
-      { q: '¿Cómo reclamo una factura que un cliente no me paga?', a: 'Lo habitual es empezar con un requerimiento formal de pago. Si no funciona, hay procedimientos judiciales pensados para reclamar deudas. Revisamos su documentación y te decimos cuál encaja mejor.' },
-      { q: '¿Me pueden revisar un contrato antes de firmarlo?', a: 'Sí, y es de lo más rentable que puede hacer: revisar un contrato antes de firmar cuesta mucho menos que resolver un conflicto después.' },
-      { q: '¿Llevan también asuntos de particulares?', a: 'Sí: herencias, compraventas, arrendamientos y otros asuntos civiles, especialmente de empresarios y familias que ya trabajan con nosotros.' },
-      { q: '¿Qué es un protocolo familiar?', a: 'Es un acuerdo entre los miembros de una familia empresaria que regula cómo se relacionan familia, propiedad y empresa: quién puede trabajar en ella, cómo se hace el relevo o qué pasa con las participaciones.' },
+      { q: '¿Qué debe incluir un pacto de socios?', a: 'Normalmente regula cómo se toman las decisiones importantes, qué ocurre si un socio quiere vender o salir, cómo se valoran sus participaciones y cómo se resuelven los bloqueos en la junta. También puede fijar compromisos de permanencia o de no competencia. Cada empresa necesita el suyo: un modelo genérico suele dejar fuera justo el problema que acabará surgiendo.' },
+      { q: '¿Cómo reclamo una factura que un cliente no me paga?', a: 'Lo habitual es empezar con un requerimiento formal de pago y una negociación con el deudor. Si no paga, existen procedimientos judiciales pensados para reclamar deudas, como el monitorio. Revisamos su documentación (facturas, albaranes, correos) y le indicamos qué vía encaja mejor según el importe y el deudor.' },
+      { q: '¿Pueden revisar un contrato antes de firmarlo?', a: 'Sí, y es de lo más rentable que puede hacer. Revisamos las cláusulas que más conflictos generan (precio y pagos, plazos, penalizaciones, responsabilidad, duración y salida) y le proponemos los cambios que conviene negociar. Revisar un contrato antes de firmarlo cuesta mucho menos que resolver un conflicto después.' },
+      { q: '¿Llevan también asuntos de particulares?', a: 'Sí. Además de empresas, atendemos herencias y testamentos, compraventas, arrendamientos y otros asuntos civiles de particulares, especialmente de empresarios y familias que ya trabajan con nosotros. También asesoramos a no residentes con bienes en España, con atención en inglés.' },
+      { q: '¿Qué es un protocolo familiar?', a: 'Es un acuerdo entre los miembros de una familia empresaria que regula cómo se relacionan familia, propiedad y empresa: quién puede trabajar en ella y en qué condiciones, cómo se hace el relevo, qué ocurre con las participaciones y cómo se resuelven los desacuerdos. Lo coordinamos con la planificación fiscal de la sucesión.' },
+      { q: '¿Es obligatorio intentar un acuerdo antes de demandar?', a: 'En la mayoría de los asuntos civiles y mercantiles, sí. Desde el 3 de abril de 2025, la Ley Orgánica 1/2025 exige acreditar que se ha intentado una solución extrajudicial antes de presentar la demanda, por ejemplo mediante una negociación entre abogados o una mediación. Si no se cumple, la demanda puede no admitirse. Le indicamos qué vía conviene en su caso.' },
+      { q: '¿Cómo se presupuesta un asunto?', a: 'Tras una primera revisión de la documentación, le explicamos cómo actuaríamos y le damos un presupuesto con el alcance del trabajo antes de empezar. Para empresas que necesitan asesoramiento continuo, ofrecemos también una cuota periódica.' },
+      { q: '¿Qué pasa si un socio quiere salir de la sociedad?', a: 'Depende de lo que digan los estatutos y el pacto de socios. Si regulan la salida, se sigue lo pactado: cómo se valoran las participaciones y quién tiene preferencia para comprarlas. Si no dicen nada, el socio solo puede separarse en los casos que prevé la ley, y lo habitual es negociar la venta de sus participaciones. Le ayudamos en esa negociación y en sus efectos fiscales.' },
     ],
+    despachos: {
+      titulo: '¿Dónde le atendemos?',
+      texto: 'El área jurídica le atiende desde todos nuestros despachos y también por videollamada:',
+    },
+    llamada: {
+      h2: 'Consulte con el área jurídica',
+      texto: 'Cuéntenos qué necesita y desde qué despacho prefiere que le atendamos. Le responderá el área que corresponda.',
+    },
     relacionadas: ['fiscal', 'laboral', 'contable', 'financiero'],
-    validado: false,
+    validado: true,
   },
 
   // ───────────────────────────────────────────────────────────── CONTABLE

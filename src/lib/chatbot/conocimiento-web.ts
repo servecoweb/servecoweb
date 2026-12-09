@@ -23,7 +23,7 @@ function cuerpo(p: Pick<PaginaSeo, 'h1' | 'lead' | 'secciones'>): string {
   return [
     `${p.h1}. ${p.lead}`,
     ...p.secciones.map((s) =>
-      [s.h2, ...s.parrafos, ...(s.lista ?? []).map((i) => `- ${i.t}: ${i.d}`)].join('\n'),
+      [s.h2, ...s.parrafos, ...(s.lista ?? []).map((i) => `- ${i.t}: ${i.d}`), ...(s.puntos ?? []).map((p) => `- ${p}`), ...(s.cierre ?? [])].join('\n'),
     ),
   ].join('\n\n');
 }
