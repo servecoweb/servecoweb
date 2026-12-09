@@ -28,7 +28,16 @@ export function ContenidoSeo({ pagina, lang = 'es', tituloFaqs }: { pagina: Pagi
         <div key={s.h2}>
           <h2>{s.h2}</h2>
           {s.parrafos.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
-          {s.lista && (
+          {s.lista && s.numerada && (
+            <ol className="servicios-lista">
+              {s.lista.map((i) => (
+                <li key={i.t}>
+                  <strong>{i.t}.</strong> {i.d}
+                </li>
+              ))}
+            </ol>
+          )}
+          {s.lista && !s.numerada && (
             <ul className="servicios-lista">
               {s.lista.map((i) => (
                 <li key={i.t}>
@@ -37,6 +46,12 @@ export function ContenidoSeo({ pagina, lang = 'es', tituloFaqs }: { pagina: Pagi
               ))}
             </ul>
           )}
+          {s.puntos && (
+            <ul className="servicios-lista">
+              {s.puntos.map((p) => <li key={p.slice(0, 40)}>{p}</li>)}
+            </ul>
+          )}
+          {s.cierre?.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
         </div>
       ))}
       {pagina.faqs.length > 0 && (
